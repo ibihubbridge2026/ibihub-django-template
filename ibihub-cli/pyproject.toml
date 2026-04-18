@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ibihub-cli"
+version = "1.0.0"
+description = "Bootstrap new projects from the Ibihub Bridge Django enterprise template."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Ibihub Bridge" }]
+keywords = ["django", "template", "cli", "ibihub"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Code Generators",
+]
+
+dependencies = []
+
+[project.scripts]
+ibihub = "ibihub.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ibihub/ibihub-django-enterprise-template"
+
+[tool.setuptools.packages.find]
+where = ["src"]

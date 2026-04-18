@@ -1,0 +1,7 @@
+# Local development and CI: base + lint + security scanners.
+-r base.txt
+
+flake8>=7.0,<8
+flake8-bugbear>=24.2.0
+bandit[toml]>=1.7.8,<2
+pip-audit>=2.7,<3

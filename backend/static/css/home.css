@@ -1,0 +1,25 @@
+/**
+ * Ibihub Bridge landing — refinements beyond Tailwind CDN utilities.
+ */
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  font-feature-settings: "kern" 1, "liga" 1, "cv02" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(45, 212, 191, 0.22);
+  color: inherit;
+}
+
+.ib-bridge-glow {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 24px 80px -32px rgba(45, 212, 191, 0.12);
+}

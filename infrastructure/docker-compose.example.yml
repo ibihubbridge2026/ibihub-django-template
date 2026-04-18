@@ -1,0 +1,20 @@
+# Optional: copy to docker-compose.yml (do not commit real secrets).
+# Local PostgreSQL for parity with production DATABASE_URL.
+#
+# Example DATABASE_URL after boot:
+#   postgres://ibihub:changeme@127.0.0.1:5432/ibihub
+#
+# services:
+#   db:
+#     image: postgres:16-alpine
+#     environment:
+#       POSTGRES_USER: ibihub
+#       POSTGRES_PASSWORD: changeme
+#       POSTGRES_DB: ibihub
+#     ports:
+#       - "5432:5432"
+#     volumes:
+#       - ibihub_pgdata:/var/lib/postgresql/data
+#
+# volumes:
+#   ibihub_pgdata:

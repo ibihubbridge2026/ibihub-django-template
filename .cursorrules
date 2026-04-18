@@ -1,0 +1,18 @@
+# Ibihub Bridge — Cursor / AI context (project root)
+
+This repository is an **enterprise Django starter template**: architecture, security, and conventions first—**no product business logic** beyond thin scaffolds.
+
+## Where rules live
+
+- **Cursor Rules (detailed):** `.cursor/rules/*.mdc` — Django core, security, and tests. Prefer updating those files for long-lived AI guidance.
+- **Humans:** `CONTRIBUTING.md`, `docs/`, and `README.md`.
+
+## Operating principles for edits
+
+1. **Separation:** `backend/config/` = wiring; `backend/apps/<domain>/` = pluggable domain code; never mix product rules into `config/` except framework registration.
+2. **Settings:** Only `config/settings/{base,dev,prod}.py` — use `django-environ`; never hardcode secrets or environment-specific hosts in Python.
+3. **Security:** Preserve axes, JWT blacklist/rotation, CORS/CSRF allow-lists, Argon2 hashers, WhiteNoise manifest staticfiles in prod, and security headers unless the change is explicitly documented and reviewed.
+4. **Quality:** Match existing style; run `scripts/dev-check.sh` (or CI-equivalent) before proposing merges; add/adjust tests for behavior, auth, or API contract changes.
+5. **Naming & language:** Identifiers, comments, and API-facing strings in **English** unless localization is an explicit requirement.
+
+When unsure, read `docs/PROJECT_STRUCTURE.md` and `docs/SECURITY_NOTES.md` before restructuring.

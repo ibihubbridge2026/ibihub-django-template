@@ -1,0 +1,4 @@
+# Production images: base + process server (adjust if you use ASGI-only).
+-r base.txt
+
+gunicorn>=22.0,<24

@@ -1,0 +1,29 @@
+---
+description: Enterprise Django — clean architecture, SOLID, DRY, naming, no hacks
+alwaysApply: true
+---
+
+# Enterprise Django — core engineering
+
+## Principles
+
+- **Clean code**: Prefer small, readable functions and classes; explicit names over cleverness; early returns to reduce nesting; handle errors at boundaries with clear messages.
+- **SOLID**: One reason to change per class or module; depend on abstractions (protocols/interfaces, service facades) where it reduces coupling; keep views thin and push rules into services or model methods when they are domain-specific.
+- **DRY**: Extract shared validation, queries, and serialization once; do not copy-paste settings or security checks across apps—use `apps.core` or shared utilities intentionally.
+- **Modular architecture**: Keep `config/` for wiring only; put domain logic under `apps/<domain>/` (models, serializers, services, `urls.py`). Avoid circular imports between apps; prefer explicit integration points.
+- **English naming**: Modules, classes, functions, variables, comments, docstrings, and user-facing API keys (JSON fields) use **English** identifiers and prose unless product explicitly requires localization in data keys.
+
+## Anti-patterns (no quick hacks)
+
+- Do not silence errors with bare `except:` or empty `except Exception: pass`.
+- Do not use `settings.DEBUG` to branch security or authorization in application code—use settings modules and environment flags intentionally.
+- Do not commit secrets, real tokens, or production URLs; use environment variables and `.env.example` updates only.
+- Do not bypass ORM with raw SQL unless justified, reviewed, and parameterized; never format SQL with string interpolation from user input.
+- Do not add `# noqa` or broad disables without a one-line justification tied to a rule id.
+
+## When changing behavior
+
+- Extend existing patterns (settings split, DRF serializers, JWT flows, `apps.*` imports) instead of inventing parallel structures.
+- If a shortcut is tempting, implement the correct boundary (permission, serializer, migration, test) in the same change set.
+
+Human process expectations live in **`CONTRIBUTING.md`** at the repository root.

@@ -1,0 +1,26 @@
+---
+description: Enterprise Django — tests required for behavior and API changes
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# Enterprise Django — tests mandatory
+
+## Rule
+
+- Any change that **fixes a bug**, **alters HTTP/API behavior**, **changes permissions or auth**, or **changes data shape or migrations** must include or update **automated tests** in the same delivery (prefer `apps/<app>/tests/` with `test_*.py` and Django `TestCase` / DRF `APIClient`).
+
+## What to cover
+
+- **Happy path** and at least one **representative failure** (validation, 401/403, not found) per endpoint or public function.
+- **Regression** for fixed bugs: add a test that fails on the old behavior and passes after the fix.
+- **Serializers**: field-level validation and create/update invariants where logic is non-trivial.
+
+## Conventions
+
+- Use **`reverse()`** with URL names; keep **`testserver`** in dev `ALLOWED_HOSTS` for `APIClient` unless tests override hosts.
+- Prefer **factories** or small helpers over huge fixtures when models grow; keep tests deterministic (no network, fixed time when time-dependent).
+
+## If tests are genuinely impractical
+
+- State why in the PR description and add the smallest alternative (e.g. focused unit test of pure logic extracted from the view); skipping tests without justification is not acceptable for production-bound code.

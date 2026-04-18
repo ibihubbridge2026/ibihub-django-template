@@ -1,0 +1,25 @@
+---
+description: Enterprise Django — security-first defaults for backend Python
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# Enterprise Django — security first
+
+## Defaults
+
+- Treat all input as untrusted: validate in **serializers** and constrain **querysets**; never trust `request.GET` / `request.data` for IDs without ownership checks.
+- Use **`get_user_model()`** for user references; respect **`AUTH_USER_MODEL`** and permissions (`IsAuthenticated`, object-level checks) on every new endpoint.
+- Never log passwords, tokens, refresh tokens, or full **Authorization** headers; redact PII in logs unless a documented retention policy applies.
+- Prefer **allow-lists** (CORS origins, CSRF trusted origins, file uploads) over deny-lists; do not weaken axes, throttling, or password validators without explicit product approval.
+
+## Django / DRF specifics
+
+- **Mass assignment**: Use explicit `fields` / `read_only_fields` on `ModelSerializer`; avoid `exclude = ()` only with wide writable surfaces.
+- **SQL / ORM**: Use `select_related` / `prefetch_related` for known query shapes; avoid N+1 leaks of sensitive data across tenants or roles.
+- **JWT / sessions**: Do not disable blacklist or rotation without a replacement revocation story; document cookie vs header CSRF implications for browser clients.
+
+## Dependencies and settings
+
+- Pin or bound versions in **`backend/requirements/base.txt`**; do not add unmaintained crypto or auth libraries without review.
+- New environment variables belong in **`config/settings/base.py`** (shared) or **`dev.py` / `prod.py`** (environment-specific), documented in **`.env.example`**.
